@@ -16,10 +16,11 @@ The Pages build gives stylesheets and scripts filenames based on their contents.
 
 ## Research figures
 
-Figures are PNG crops from the papers in `assets/images/research/`. Each paper has its own folder. Edit a topic’s `figures` array in `assets/js/research-data.js` to change the gallery order, alt text, or captions. The first entry is the one visitors see first. Each figure’s `paperId` links it to the source paper in the publication catalog. Visitors can open every figure at full size.
+Figures are PNGs from the papers in `assets/images/research/`. Each paper has its own folder. Edit a topic’s `figures` array in `assets/js/research-data.js` to change the gallery order, alt text, or captions. The first entry is the one visitors see first. Set `portrait: true` to give a vertical figure a taller preview. Each figure’s `paperId` links it to the source paper in the publication catalog. Visitors can open every figure at full size.
 
 | Folder | Paper |
 | --- | --- |
+| `affinitybert-2026/` | 2026 AffinityBERT study |
 | `molecular-dynamics-affinity-2025/` | 2025 automated molecular dynamics study |
 | `sequence-affinity-2024/` | 2024 CNN vs. Transformer study |
 | `sox17-variants-2026/` | 2026 SOX17 study |
@@ -28,7 +29,7 @@ Figures are PNG crops from the papers in `assets/images/research/`. Each paper h
 
 ## Citation updates and publishing
 
-The website renders the table from `assets/js/publications-data.js`. The catalog holds the paper details, verified links, citation counts, and the most recent refresh time. The sync appends new papers from Scholar and updates their Scholar data in the same file. Imported entries use the author names displayed by Scholar, which may be abbreviated.
+The website renders the table from `assets/js/publications-data.js`. The catalog holds the paper details, verified links, citation counts, and the most recent refresh time. The sync appends new papers from Scholar and updates their Scholar data in the same file. For each new paper, it queries Crossref once for the publisher’s author list and checks the title, year, and profile author. If there is no verified match, it uses the Scholar byline and expands a unique “L Chen” to “Lingtao Chen.” Coauthors may still have initials when the source lacks full names.
 
 From the PyCharm terminal, run `python3 launch.py` and reload `index.html` to preview the refreshed Publications tab. Use `python3 launch.py --push` from `main` to commit the catalog and publish it. You can use `--push` after previewing on the same UTC day. The script will reuse that day's refresh. The publish command fast-forwards from GitHub when possible and commits only the catalog. If GitHub rejects a push, the local commit is available for another attempt. Resolve any divergence before retrying.
 

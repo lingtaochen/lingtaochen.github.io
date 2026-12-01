@@ -5,13 +5,15 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from http.client import HTTPException
+import json
 from pathlib import Path
 import re
 import sys
 import unicodedata
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlencode, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 from publication_data import DATA_FILE, format_catalog, parse_catalog
 
@@ -22,6 +24,9 @@ PROFILE_URL = "https://scholar.google.com/citations?" + urlencode({
     "view_op": "list_works",
     "sortby": "pubdate",
 })
+PROFILE_AUTHOR = "Lingtao Chen"
+PROFILE_AUTHOR_PATTERN = r"(?:Lingtao|L\.?) Chen"
+USER_AGENT = "LingtaoChenPublicationSite/1.0 (+https://lingtaochen.github.io/)"
 CATALOG = ROOT / DATA_FILE
 MAX_RESPONSE_BYTES = 2_000_000
 SCHOLAR_UNAVAILABLE = 75
@@ -219,7 +224,60 @@ def scholar_data(record_id, record, rank):
     }
 
 
-def sync_papers(papers, records):
+def expand_profile_author(byline):
+    # An abbreviated name can be expanded only when it identifies one author.
+    names = list(re.finditer(
+        rf"(?:^|(?<=, )){PROFILE_AUTHOR_PATTERN}(?=,|$| ?(?:…|\.{{3}}))",
+        byline,
+        re.I,
+    ))
+    if len(names) != 1:
+        return byline
+    start, end = names[0].span()
+    return byline[:start] + PROFILE_AUTHOR + byline[end:]
+
+
+def fetch_publisher_authors(publication):
+    """Use a unique Crossref match on title, publication year, and profile author."""
+    query = urlencode({
+        "query.bibliographic": publication.title,
+        "query.author": PROFILE_AUTHOR,
+        "select": "title,author,published",
+        "rows": 5,
+    })
+    request = Request("https://api.crossref.org/works?" + query, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+    })
+    try:
+        with urlopen(request, timeout=8) as response:
+            raw = response.read(MAX_RESPONSE_BYTES + 1)
+        if len(raw) > MAX_RESPONSE_BYTES:
+            return None
+        items = json.loads(raw)["message"]["items"]
+        matches = []
+        for item in items:
+            dates = item.get("published", {}).get("date-parts", [])
+            if not dates or dates[0][:1] != [publication.year]:
+                continue
+            if not any(
+                Publication(title, publication.year).title_key == publication.title_key
+                for title in item.get("title", [])
+            ):
+                continue
+            authors = [
+                f"{author.get('given', '')} {author.get('family', '')}".strip()
+                for author in item.get("author", [])
+            ]
+            if all(authors) and any(re.fullmatch(PROFILE_AUTHOR_PATTERN, name, re.I) for name in authors):
+                matches.append(", ".join(authors))
+        return matches[0] if len(matches) == 1 else None
+    except (AttributeError, HTTPException, KeyError, OSError, TypeError, ValueError):
+        # Publisher metadata is optional. A failed lookup must not stop citation sync.
+        return None
+
+
+def sync_papers(papers, records, lookup_authors=None):
     """Preserve publication details while refreshing Scholar data and importing new papers."""
     entries = {}
     for paper in papers:
@@ -241,10 +299,11 @@ def sync_papers(papers, records):
         publication = record.publication
         if record_id in assigned or record_id in entries or publication.title_key in seen_titles:
             continue
+        authors = lookup_authors(publication) if lookup_authors else None
         new_papers.append({
             "id": record_id,
             "title": publication.title,
-            "authors": record.authors,
+            "authors": expand_profile_author(authors or record.authors),
             "venue": record.venue,
             "details": "",
             "year": publication.year,
@@ -282,7 +341,7 @@ def fetch_profile():
     # The public profile path starts with /citations?user=, as allowed
     # by Scholar's robots.txt. Read the Year view with one request and no retries.
     request = Request(PROFILE_URL, headers={
-        "User-Agent": "LingtaoChenPublicationSite/1.0 (+https://lingtaochen.github.io/)",
+        "User-Agent": USER_AGENT,
     })
     with build_opener(NoRedirects()).open(request, timeout=25) as response:
         if response.status != 200 or response.headers.get_content_type() != "text/html":
@@ -317,7 +376,8 @@ def refresh(saved_profile):
     if not profile.is_year_view or not years or years != sorted(years, reverse=True):
         raise ScholarYearViewUnavailable("Scholar did not return the Year view with publications")
 
-    papers, count, added = sync_papers(catalog["papers"], profile.records)
+    lookup_authors = fetch_publisher_authors if saved_profile is None else None
+    papers, count, added = sync_papers(catalog["papers"], profile.records, lookup_authors)
     updated_at = fetched_at.isoformat(timespec="seconds").replace("+00:00", "Z")
     content = format_catalog({**catalog, "updatedAt": updated_at, "papers": papers})
     temporary = CATALOG.with_suffix(".tmp")

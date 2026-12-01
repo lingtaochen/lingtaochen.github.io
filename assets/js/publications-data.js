@@ -195,10 +195,11 @@ globalThis.publicationData = {
     {
       "id": "_FxGoFyzp5QC",
       "title": "AffinityBERT: Sequence-Based Deep Learning for Structure-Free Protein Binding Prediction",
-      "authors": "L Chen, S Niu, Z Dai, X Luo, C Zhao, KFA Nasif, Y Xie",
-      "venue": "2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC …",
-      "details": "",
+      "authors": "Lingtao Chen, Shuteng Niu, Zhiyu Dai, Xiao Luo, Chen Zhao, Kazi Fahim Ahmad Nasif, and Yixin Xie.",
+      "venue": "2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC)",
+      "details": ", pp. 416–423.",
       "year": 2026,
+      "githubUrl": "https://github.com/lingtaochen/AffinityBERT",
       "scholar": {
         "recordId": "_FxGoFyzp5QC",
         "paperUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7DQMP0EAAAAJ&citation_for_view=7DQMP0EAAAAJ%3A_FxGoFyzp5QC",

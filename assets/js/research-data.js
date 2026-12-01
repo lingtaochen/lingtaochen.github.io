@@ -4,8 +4,15 @@ globalThis.researchData = {
     {
       id: "binding-affinity",
       title: "Protein–protein binding affinity prediction",
-      summary: "In 2024, we compared convolutional and transformer models that predict binding affinity from amino acid sequences. The strongest versions had similar errors under different test conditions, and the transformer performed worse when longer sequences were included. In 2025, we built a separate workflow that automates molecular dynamics analysis and uses a 3D CNN to estimate affinity from simulation snapshots, which we demonstrated on the human urate transporter GLUT9.",
+      summary: "In 2026, we developed AffinityBERT to predict binding free energy directly from protein sequences. Of six model variants, the transformer with ProteinBERT embeddings performed best and achieved a mean absolute error of 1.44 kcal/mol on an 82-sample benchmark. Our 2024 study compared sequence-based CNNs and transformers and found that the transformer's error rose when longer sequences were included. In 2025, we developed a separate molecular dynamics workflow that used a 3D CNN to estimate affinity from simulation snapshots of the human urate transporter GLUT9.",
       figures: [
+        {
+          src: "assets/images/research/affinitybert-2026/figure-03-model-overview.png",
+          alt: "AffinityBERT workflow from protein sequence embeddings through CNN, transformer, or graph attention models to predicted binding free energy.",
+          caption: "2026, Figure 3. AffinityBERT model overview.",
+          paperId: "_FxGoFyzp5QC",
+          portrait: true,
+        },
         {
           src: "assets/images/research/molecular-dynamics-affinity-2025/figure-01-workflow.png",
           alt: "Workflow linking protein structure preparation, molecular dynamics, trajectory analysis, and binding affinity prediction.",
@@ -31,7 +38,7 @@ globalThis.researchData = {
           paperId: "UeHWp8X0CEIC",
         },
       ],
-      paperIds: ["UeHWp8X0CEIC", "IjCSPb-OGe4C"],
+      paperIds: ["_FxGoFyzp5QC", "IjCSPb-OGe4C", "UeHWp8X0CEIC"],
     },
     {
       id: "sox17-variants",
@@ -107,6 +114,10 @@ globalThis.researchData = {
     },
   ],
   figureCredits: {
+    "_FxGoFyzp5QC": {
+      notice: "© 2026 IEEE. Figure from the published paper.",
+      source: "https://doi.org/10.1109/SMC63593.2026.11788923",
+    },
     "IjCSPb-OGe4C": {
       notice: "© 2025 IEEE. Cropped from the published figure.",
       source: "https://doi.org/10.1109/ICTAI66417.2025.00045",

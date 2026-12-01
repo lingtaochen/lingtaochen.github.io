@@ -24,6 +24,7 @@ function renderResearchFigures(media, figures) {
 
   function updateFigure() {
     const figure = figures[index];
+    preview.classList.toggle("research-figure-preview--portrait", Boolean(figure.portrait));
     image.src = figure.src;
     image.alt = figure.alt;
     caption.textContent = figure.caption ?? "";

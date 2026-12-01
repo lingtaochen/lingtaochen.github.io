@@ -251,6 +251,14 @@ h3 { font-size: 1.2rem; }
   background: var(--header);
 }
 
+.research-figure-preview--portrait img {
+  width: auto;
+  max-width: 100%;
+  max-height: 23rem;
+  aspect-ratio: auto;
+  margin-inline: auto;
+}
+
 .research-figure figcaption { margin-top: .35rem; }
 .research-figure-source { margin-left: .35rem; }
 .research-figure-credit { display: block; font-size: .85rem; }
