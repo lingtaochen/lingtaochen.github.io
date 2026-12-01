@@ -1,6 +1,6 @@
 // Publication catalog. Edit bibliographic fields here; the Scholar sync updates the scholar section.
 globalThis.publicationData = {
-  "updatedAt": "2026-11-29T23:30:09Z",
+  "updatedAt": "2026-12-01T20:53:39Z",
   "papers": [
     {
       "id": "WF5omc3nYNoC",
@@ -16,7 +16,7 @@ globalThis.publicationData = {
         "citationCount": 0,
         "citedByUrl": null,
         "year": 2026,
-        "yearRank": 1,
+        "yearRank": 2,
         "retained": false
       }
     },
@@ -33,7 +33,7 @@ globalThis.publicationData = {
         "citationCount": 0,
         "citedByUrl": null,
         "year": 2026,
-        "yearRank": 0,
+        "yearRank": 1,
         "retained": false
       }
     },
@@ -50,7 +50,7 @@ globalThis.publicationData = {
         "citationCount": 2,
         "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=288566706179079024",
         "year": 2026,
-        "yearRank": 2,
+        "yearRank": 3,
         "retained": false
       }
     },
@@ -68,7 +68,7 @@ globalThis.publicationData = {
         "citationCount": 2,
         "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10327374191002249961",
         "year": 2025,
-        "yearRank": 5,
+        "yearRank": 6,
         "retained": false
       }
     },
@@ -85,7 +85,7 @@ globalThis.publicationData = {
         "citationCount": 1,
         "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14516686919063707347",
         "year": 2025,
-        "yearRank": 3,
+        "yearRank": 4,
         "retained": false
       }
     },
@@ -102,7 +102,7 @@ globalThis.publicationData = {
         "citationCount": 0,
         "citedByUrl": null,
         "year": 2025,
-        "yearRank": 4,
+        "yearRank": 5,
         "retained": false
       }
     },
@@ -120,7 +120,7 @@ globalThis.publicationData = {
         "citationCount": 9,
         "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=8679044779586117117",
         "year": 2024,
-        "yearRank": 6,
+        "yearRank": 7,
         "retained": false
       }
     },
@@ -137,7 +137,7 @@ globalThis.publicationData = {
         "citationCount": 6,
         "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17998590171497378119",
         "year": 2024,
-        "yearRank": 8,
+        "yearRank": 9,
         "retained": false
       }
     },
@@ -154,7 +154,7 @@ globalThis.publicationData = {
         "citationCount": 210,
         "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13413396375100042754",
         "year": 2024,
-        "yearRank": 7,
+        "yearRank": 8,
         "retained": false
       }
     },
@@ -168,10 +168,10 @@ globalThis.publicationData = {
       "scholar": {
         "recordId": "u-x6o8ySG0sC",
         "paperUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7DQMP0EAAAAJ&citation_for_view=7DQMP0EAAAAJ%3Au-x6o8ySG0sC",
-        "citationCount": 83,
+        "citationCount": 84,
         "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13713002765111810129%2C9127639648385112964",
         "year": 2024,
-        "yearRank": 9,
+        "yearRank": 10,
         "retained": false
       }
     },
@@ -188,7 +188,24 @@ globalThis.publicationData = {
         "citationCount": 17,
         "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13587756097423782138",
         "year": 2022,
-        "yearRank": 10,
+        "yearRank": 11,
+        "retained": false
+      }
+    },
+    {
+      "id": "_FxGoFyzp5QC",
+      "title": "AffinityBERT: Sequence-Based Deep Learning for Structure-Free Protein Binding Prediction",
+      "authors": "L Chen, S Niu, Z Dai, X Luo, C Zhao, KFA Nasif, Y Xie",
+      "venue": "2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC …",
+      "details": "",
+      "year": 2026,
+      "scholar": {
+        "recordId": "_FxGoFyzp5QC",
+        "paperUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7DQMP0EAAAAJ&citation_for_view=7DQMP0EAAAAJ%3A_FxGoFyzp5QC",
+        "citationCount": 0,
+        "citedByUrl": null,
+        "year": 2026,
+        "yearRank": 0,
         "retained": false
       }
     }
