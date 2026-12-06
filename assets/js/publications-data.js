@@ -1,6 +1,6 @@
 // Publication catalog. Edit bibliographic fields here; the Scholar sync updates the scholar section.
 globalThis.publicationData = {
-  "updatedAt": "2026-12-01T20:53:39Z",
+  "updatedAt": "2026-12-06T18:16:53Z",
   "papers": [
     {
       "id": "WF5omc3nYNoC",
@@ -151,7 +151,7 @@ globalThis.publicationData = {
       "scholar": {
         "recordId": "2osOgNQ5qMEC",
         "paperUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7DQMP0EAAAAJ&citation_for_view=7DQMP0EAAAAJ%3A2osOgNQ5qMEC",
-        "citationCount": 210,
+        "citationCount": 212,
         "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13413396375100042754",
         "year": 2024,
         "yearRank": 8,
