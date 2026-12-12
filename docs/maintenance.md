@@ -14,6 +14,12 @@ The Pages build gives stylesheets and scripts filenames based on their contents.
 - **Navigation** — to add a tab, add a link such as `<a href="#teaching">Teaching</a>` inside `site-nav`. Add a corresponding section with `id="teaching"`, `class="site-section"`, and an `aria-labelledby` pointing to its page heading. Give that heading `tabindex="-1"` so the navigation can focus it. The JavaScript picks up the tab automatically.
 - **Styling** — edit `assets/css/site.css`. Its top-level variables hold the colors and content width.
 
+## Website assistant
+
+The chat button appears on every tab. Opening the chat checks the backend's health and displays the welcome message in `index.html`. Generated replies start after a visitor sends an in-scope question.
+
+Local previews use `http://127.0.0.1:8787` by default. To test through a Cloudflare preview, serve the site locally and set `chat_api` in the page URL to the HTTPS backend origin. Published builds use the `data-api-origin` value on `#site-chat`. The public preview currently uses a temporary Cloudflare Quick Tunnel. If the tunnel restarts with a new URL, update this attribute and push the change to main. Keep tunnel credentials on the server.
+
 ## Research figures
 
 Figures are PNGs from the papers in `assets/images/research/`. Each paper has its own folder. Edit a topic’s `figures` array in `assets/js/research-data.js` to change the gallery order, alt text, or captions. The first entry is the one visitors see first. Set `portrait: true` to give a vertical figure a taller preview. Each figure’s `paperId` links it to the source paper in the publication catalog. Visitors can open every figure at full size.
